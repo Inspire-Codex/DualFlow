@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dualflow"
+dynamic = ["version"]
+description = "Windows dual-network allowlist routing and traffic ledger for Mihomo"
+requires-python = ">=3.11"
+dependencies = [
+  "PySide6>=6.8,<6.12",
+  "PyYAML>=6.0,<7",
+]
+
+[project.scripts]
+dualflow = "dualflow.app:main"
+
+[tool.setuptools.packages.find]
+include = ["dualflow*"]
+
+[tool.setuptools.package-data]
+dualflow = ["qml/*.qml", "qml/components/*.qml", "assets/*.svg", "assets/*.png", "assets/*.ico"]
+
+[tool.setuptools.dynamic]
+version = {file = ["VERSION"]}
+
+[tool.pytest.ini_options]
+testpaths = ["tests_py"]
+addopts = "-ra"
+qt_api = "pyside6"
