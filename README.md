@@ -67,7 +67,7 @@ DualFlow 不使用 `GEOIP,CN`、`GEOSITE,cn` 或“所有国内流量直连”�
 - WeGame、英雄联盟、Delta Force、AntiCheatExpert；
 - 抖音、微信、QQ、网易UU远程、迅雷、百度网盘；
 - Windows Update / Delivery Optimization 官方端点。
-- 贵州大学图书馆期刊导航：来自 [数据库导航页](https://wisdom.chaoxing.com/newwisdom/doordatabase/database.html?pageId=1528542&wfwfid=125666) 的 2026-09-12 快照，包含 66 个导航主机并展开为 85 个期刊/数据库域名后缀；该预设默认关闭，启用后同时生成校园 DIRECT 域名规则和经 Biuuu 解析的定向 DNS。
+- 贵州大学图书馆期刊导航：来自 [数据库导航页](https://wisdom.chaoxing.com/newwisdom/doordatabase/database.html?pageId=1528542&wfwfid=125666) 的 2026-09-12 快照，包含 66 个导航主机并展开为 86 个期刊/数据库域名后缀（含已观察到的 Elsevier 登录运行时域名）；该预设默认关闭，启用后同时生成校园 DIRECT 域名规则和经 Biuuu 解析的定向 DNS。
 
 来源与提取口径见 [GZU_LIBRARY_NAVIGATION.md](GZU_LIBRARY_NAVIGATION.md)。
 

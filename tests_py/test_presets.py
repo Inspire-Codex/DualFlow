@@ -35,8 +35,9 @@ def test_gzu_library_journal_preset_uses_navigation_snapshot_and_is_opt_in() -> 
     preset = resolve_preset("gzu-library-journals")
     assert preset.preset_id == "gzu-library-journals"
     assert preset.domains == GZU_LIBRARY_JOURNAL_DOMAINS
-    assert len(preset.domains) == 85
+    assert len(preset.domains) == 86
     assert "sciencedirect.com" in preset.domains
+    assert "elsevier.com" in preset.domains
     assert PRESETS["gzu-library-journals"].website_only
     assert "gzu-library-journals" not in DEFAULT_ENABLED_PRESETS
 

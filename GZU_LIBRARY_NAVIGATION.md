@@ -9,8 +9,8 @@ DualFlow 的“贵州大学图书馆期刊导航”预设来自贵州大学数�
 - 导航接口返回 100 条顶层记录，包含 44 条子库记录。
 - 其中 81 条记录的内容类型包含“期刊”，包括中文期刊、外文期刊和同时提供期刊的综合数据库。
 - 从这些记录的 `openUrl`、`url`、`officialUrl`、`jxurl`、`carsiUrl` 和 `proxyUrl` 提取主机名。
-- 去掉 URL 查询参数、重复主机名和 IP-only 入口后，得到 66 个导航主机；对其中的 `www.*` 主机同时展开根域名后，生成 85 个域名后缀规则。
-- 具体源主机由 `dualflow.presets.GZU_LIBRARY_NAV_HOSTS` 管理，最终规则列表由 `dualflow.presets.GZU_LIBRARY_JOURNAL_DOMAINS` 管理。
+- 去掉 URL 查询参数、重复主机名和 IP-only 入口后，得到 66 个导航主机；对其中的 `www.*` 主机同时展开根域名，并加入已观察到的 Elsevier 登录运行时根域名后，生成 86 个域名后缀规则。
+- 具体源主机由 `dualflow.presets.GZU_LIBRARY_NAV_HOSTS` 管理，运行时补充域名由 `dualflow.presets.GZU_LIBRARY_PUBLISHER_RUNTIME_DOMAINS` 管理，最终规则列表由 `dualflow.presets.GZU_LIBRARY_JOURNAL_DOMAINS` 管理。
 
 启用该预设后，域名连接进入 `DUALFLOW-CAMPUS-POLICY`，由绑定“以太网 3”的校园 DIRECT 出站建立；同一批域名的 DNS 查询使用经 Biuuu 的定向 DoH，以避免校园直连场景下的 DNS 超时。DNS 查询路径不会改变应用连接的出站规则，也不会把代理连接改到以太网 3。
 

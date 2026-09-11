@@ -139,8 +139,13 @@ GZU_LIBRARY_NAV_HOSTS = (
 )
 # A www host in the navigation is emitted together with its registrable host
 # so publisher login and content subdomains remain in the same allowlist.
+GZU_LIBRARY_PUBLISHER_RUNTIME_DOMAINS = ("elsevier.com",)
 GZU_LIBRARY_JOURNAL_DOMAINS = tuple(
-    sorted(set(GZU_LIBRARY_NAV_HOSTS) | {host[4:] for host in GZU_LIBRARY_NAV_HOSTS if host.startswith("www.")})
+    sorted(
+        set(GZU_LIBRARY_NAV_HOSTS)
+        | {host[4:] for host in GZU_LIBRARY_NAV_HOSTS if host.startswith("www.")}
+        | set(GZU_LIBRARY_PUBLISHER_RUNTIME_DOMAINS)
+    )
 )
 
 
@@ -407,6 +412,7 @@ __all__ = [
     "WINDOWS_UPDATE_DOMAINS",
     "GZU_LIBRARY_JOURNAL_DOMAINS",
     "GZU_LIBRARY_NAV_HOSTS",
+    "GZU_LIBRARY_PUBLISHER_RUNTIME_DOMAINS",
     "GZU_LIBRARY_NAV_SNAPSHOT_DATE",
     "GZU_LIBRARY_NAV_SOURCE_URL",
     "DetectedPreset",
