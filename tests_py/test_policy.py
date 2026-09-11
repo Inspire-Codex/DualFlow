@@ -122,3 +122,15 @@ def test_preset_compilation_keeps_only_detected_program_paths() -> None:
     text = compile_override(config, path_exists=lambda value: value.casefold() in present)
     assert r"D:\\APPSteam\\.*$" in text
     assert r"F:\\SteamLibrary\\.*$" not in text
+
+
+def test_gzu_library_journals_emit_campus_rules_and_proxy_dns_policy() -> None:
+    model = yaml.safe_load(compile_override(DualFlowConfig(enabled_presets=["gzu-library-journals"])))
+    assert len(model["+rules"]) == 86
+    assert f"DOMAIN-SUFFIX,sciencedirect.com,{CAMPUS_POLICY}" in model["+rules"]
+    assert f"DOMAIN-SUFFIX,www.sciencedirect.com,{CAMPUS_POLICY}" in model["+rules"]
+    assert model["dns"]["nameserver-policy"]["www.sciencedirect.com"] == [
+        "https://223.5.5.5/dns-query#Biuuu"
+    ]
+    assert len(model["dns"]["nameserver-policy"]) == 85
+    assert model["+rules"][-1] == f"MATCH,{PROXY_POLICY}"

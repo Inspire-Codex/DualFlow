@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dualflow.presets import (
     DEFAULT_ENABLED_PRESETS,
+    GZU_LIBRARY_JOURNAL_DOMAINS,
     PRESETS,
     WINDOWS_UPDATE_DOMAINS,
     default_enabled_preset_ids,
@@ -28,6 +29,16 @@ def test_required_presets_are_present_with_expected_defaults() -> None:
     assert required <= PRESETS.keys()
     assert required <= set(DEFAULT_ENABLED_PRESETS)
     assert optional.isdisjoint(DEFAULT_ENABLED_PRESETS)
+
+
+def test_gzu_library_journal_preset_uses_navigation_snapshot_and_is_opt_in() -> None:
+    preset = resolve_preset("gzu-library-journals")
+    assert preset.preset_id == "gzu-library-journals"
+    assert preset.domains == GZU_LIBRARY_JOURNAL_DOMAINS
+    assert len(preset.domains) == 85
+    assert "sciencedirect.com" in preset.domains
+    assert PRESETS["gzu-library-journals"].website_only
+    assert "gzu-library-journals" not in DEFAULT_ENABLED_PRESETS
 
 
 def test_machine_verified_install_candidates_are_kept_exactly() -> None:

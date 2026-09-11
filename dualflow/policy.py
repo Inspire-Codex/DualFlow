@@ -35,6 +35,7 @@ _FORBIDDEN_RULE_RE = re.compile(
     r"^(?:GEOIP\s*,\s*CN|GEOSITE\s*,\s*(?:CN|GELOCATION-CN)|DOMAIN-SUFFIX\s*,\s*(?:CN|COM\.CN))\s*,",
     re.IGNORECASE,
 )
+_GZU_LIBRARY_DNS = "https://223.5.5.5/dns-query#Biuuu"
 
 
 def process_path_regex(directory: str) -> str:
@@ -113,6 +114,7 @@ def build_override_model(
     executables = list(normalized.direct_executables)
     domains = list(normalized.direct_domains)
     geosites: list[str] = []
+    dns_policy: dict[str, list[str]] = {}
     for preset_id in sorted(normalized.enabled_presets):
         resolved = resolve_preset(
             preset_id,
@@ -123,6 +125,8 @@ def build_override_model(
         executables.extend(path for path in resolved.executables if path_exists(os.path.expandvars(path)))
         domains.extend(resolved.domains)
         geosites.extend(resolved.geosites)
+        if resolved.preset_id == "gzu-library-journals":
+            dns_policy.update({domain: [_GZU_LIBRARY_DNS] for domain in resolved.domains})
 
     directories = normalize_directories(
         directories,
@@ -173,6 +177,8 @@ def build_override_model(
         ],
         "+rules": rules,
     }
+    if dns_policy:
+        model["dns"] = {"nameserver-policy": dns_policy}
     validate_override_model(model)
     return model
 
@@ -208,6 +214,17 @@ def validate_override_model(model: Mapping[str, Any]) -> None:
         raise PolicyError("managed campus policy group is missing")
     if group.get("proxies") != [CAMPUS_DIRECT, PROXY_POLICY] or group.get("default-selected") != CAMPUS_DIRECT:
         raise PolicyError("campus policy must default to Ethernet direct with explicit Biuuu fallback")
+
+    dns = model.get("dns")
+    if dns is not None:
+        if not isinstance(dns, Mapping) or set(dns) != {"nameserver-policy"}:
+            raise PolicyError("managed DNS policy must contain only nameserver-policy")
+        policy = dns["nameserver-policy"]
+        if not isinstance(policy, Mapping) or not policy:
+            raise PolicyError("managed DNS policy must be a non-empty mapping")
+        for domain, servers in policy.items():
+            if not isinstance(domain, str) or not domain or servers != [_GZU_LIBRARY_DNS]:
+                raise PolicyError("managed DNS policy contains an unexpected resolver")
 
 
 def dump_override_model(model: Mapping[str, Any]) -> str:

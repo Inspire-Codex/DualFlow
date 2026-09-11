@@ -307,6 +307,7 @@ class QmlBridge(QObject):
     def _default_presets() -> list[dict[str, Any]]:
         return [
             {"key": "bilibili", "name": "Bilibili", "description": "视频、漫画、游戏、猫耳与国际站分类", "category": "影音", "active": True, "detected": True, "scope": "GEOSITE,bilibili"},
+            {"key": "gzu-library-journals", "name": "贵州大学图书馆期刊导航", "description": "导航页期刊数据库域名与定向 DNS", "category": "文献", "active": False, "detected": True, "scope": "85 个域名"},
             {"key": "steam", "name": "Steam", "description": "商店、下载与已检测到的游戏库", "category": "游戏", "active": True, "detected": True, "scope": "3 个游戏库"},
             {"key": "tencent-games", "name": "腾讯游戏", "description": "WeGame、英雄联盟、Delta Force 与反作弊组件", "category": "游戏", "active": True, "detected": True, "scope": "本机目录"},
             {"key": "douyin", "name": "抖音", "description": "桌面客户端及其下载目录", "category": "影音", "active": True, "detected": True, "scope": "F:\\douyin"},

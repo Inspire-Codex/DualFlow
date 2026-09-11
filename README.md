@@ -67,8 +67,13 @@ DualFlow 不使用 `GEOIP,CN`、`GEOSITE,cn` 或“所有国内流量直连”�
 - WeGame、英雄联盟、Delta Force、AntiCheatExpert；
 - 抖音、微信、QQ、网易UU远程、迅雷、百度网盘；
 - Windows Update / Delivery Optimization 官方端点。
+- 贵州大学图书馆期刊导航：来自 [数据库导航页](https://wisdom.chaoxing.com/newwisdom/doordatabase/database.html?pageId=1528542&wfwfid=125666) 的 2026-09-12 快照，包含 66 个导航主机并展开为 85 个期刊/数据库域名后缀；该预设默认关闭，启用后同时生成校园 DIRECT 域名规则和经 Biuuu 解析的定向 DNS。
+
+来源与提取口径见 [GZU_LIBRARY_NAVIGATION.md](GZU_LIBRARY_NAVIGATION.md)。
 
 爱奇艺、优酷、快手、斗鱼、虎牙和芒果TV作为默认关闭的可选网站预设。
+
+期刊导航预设只提取导航 API 中包含“期刊”的数据库入口，去掉 IP-only 条目和 URL 查询参数，不把整个 `microsoft.com`、通用 CDN 或共享进程加入白名单。域名规则负责将实际 HTTPS 连接送到以太网 3；定向 DNS 只用于避免校园直连场景下的解析超时，DNS 查询仍经过 Biuuu/WLAN，不会把校园白名单连接改成代理。
 
 Windows Update 不按 `svchost.exe` 分流，只使用 Microsoft 官方域名。本轮按用户要求不做真实更新下载验收，因此不能声称它已经现场命中校园出口。
 

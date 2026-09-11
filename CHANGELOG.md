@@ -6,6 +6,7 @@
 
 - 将旧 PowerShell/WinForms DualNetTray 重写为 PySide6 + Qt Quick/QML 的 DualFlow，删除 PPPoE `int`、RAS拨号、节点 `/32` 路由保护、热点自动连接/保活和兼容模式。
 - 新增双出站 Mihomo 覆写：明确白名单进入绑定 `以太网 3` 的 `DUALFLOW-CAMPUS-DIRECT`，其余流量最终进入 `MATCH,Biuuu`，并保留原有代理 `WLAN` 绑定。
+- 新增可选的“贵州大学图书馆期刊导航”预设：基于 2026-09-12 导航快照提取 66 个入口域名，校园 DIRECT 规则配套经 Biuuu 解析的定向 DNS；默认关闭，启用后等待手动重载。
 - 新增安装检测预设、目录/程序/网站自定义规则、时间/流量临时手机回退、SQLite永久账本和高耗提醒。
 - 新增现代五页QML界面、系统托盘、当前用户登录自启、CSV导出和安全卸载。
 - 公开仓库发布前补强本地密钥、SQLite、IDE与系统缓存忽略规则；PowerShell脚本统一为Windows PowerShell 5.1可识别的UTF-8 BOM编码。

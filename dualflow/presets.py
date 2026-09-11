@@ -62,6 +62,88 @@ WINDOWS_UPDATE_DOMAINS = (
 )
 
 
+GZU_LIBRARY_NAV_SOURCE_URL = (
+    "https://wisdom.chaoxing.com/newwisdom/doordatabase/database.html"
+    "?pageId=1528542&wfwfid=125666"
+)
+GZU_LIBRARY_NAV_SNAPSHOT_DATE = "2026-09-12"
+# Generated from the live Guizhou University library navigation API snapshot.
+# The IP-only entry in the source data is intentionally excluded.
+GZU_LIBRARY_NAV_HOSTS = (
+    "academic.oup.com",
+    "aip.scitation.org",
+    "apsjournals.apsnet.org",
+    "archive.nstl.gov.cn",
+    "asmedigitalcollection.asme.org",
+    "book.sciencereading.cn",
+    "cds.nstl.gov.cn",
+    "cpsl.sciencereading.cn",
+    "cssci.nju.edu.cn",
+    "ctwh.cnki.net",
+    "data.cnki.net",
+    "dl.acm.org",
+    "ebooks.cmpbook.com",
+    "epub.cnki.net",
+    "epubs.siam.org",
+    "esi.clarivate.com",
+    "fars.gytec.net",
+    "formulus.cas.org",
+    "gongjushu.cnki.net",
+    "gooa.las.ac.cn",
+    "gzu.libsp.net",
+    "image.cnki.net",
+    "incites.clarivate.com",
+    "inds.cnki.net",
+    "iopscience.iop.org",
+    "ipub.exuezhe.com",
+    "jcr.clarivate.com",
+    "journals.aps.org",
+    "kns.cnki.net",
+    "link.springer.com",
+    "lmm.sciencereading.cn",
+    "methods.cas.org",
+    "onlinelibrary.wiley.com",
+    "pubs.acs.org",
+    "pubs.rsc.org",
+    "qikan.cqvip.com",
+    "ref.cnki.net",
+    "research.ebsco.com",
+    "sage.cnpereading.com",
+    "sciencechina.cn",
+    "scifinder-n.cas.org",
+    "search.proquest.com",
+    "species.sciencereading.cn",
+    "spis.hnlat.com",
+    "thinktank.sciencereading.cn",
+    "webofscience.clarivate.cn",
+    "www.ams.org",
+    "www.cnki.net",
+    "www.dachengdata.com",
+    "www.emerald.com",
+    "www.emeraldinsight.com",
+    "www.engineeringvillage.com",
+    "www.fenqubiao.com",
+    "www.jstor.org",
+    "www.lawdata01.com.cn",
+    "www.nature.com",
+    "www.nssd.cn",
+    "www.oxfordjournals.org",
+    "www.sciencedirect.com",
+    "www.sciencemag.org",
+    "www.sciengine.com",
+    "www.scirp.org",
+    "www.tandfonline.com",
+    "www.wanfangdata.com.cn",
+    "www.yaxue.net",
+    "zhengbao.cnki.net",
+)
+# A www host in the navigation is emitted together with its registrable host
+# so publisher login and content subdomains remain in the same allowlist.
+GZU_LIBRARY_JOURNAL_DOMAINS = tuple(
+    sorted(set(GZU_LIBRARY_NAV_HOSTS) | {host[4:] for host in GZU_LIBRARY_NAV_HOSTS if host.startswith("www.")})
+)
+
+
 _PRESET_LIST = (
     Preset(
         "bilibili",
@@ -70,6 +152,18 @@ _PRESET_LIST = (
         geosites=("bilibili",),
         website_only=True,
         note="使用本机 geosite.dat 的 bilibili 分类（含其维护的相关站点）。",
+    ),
+    Preset(
+        "gzu-library-journals",
+        "贵州大学图书馆期刊导航",
+        False,
+        domains=GZU_LIBRARY_JOURNAL_DOMAINS,
+        website_only=True,
+        note=(
+            f"来自贵州大学图书馆数据库导航页 {GZU_LIBRARY_NAV_SNAPSHOT_DATE} 快照，"
+            f"包含 {len(GZU_LIBRARY_NAV_HOSTS)} 个导航主机，展开为 {len(GZU_LIBRARY_JOURNAL_DOMAINS)} 个域名规则；"
+            "域名规则走校园网，DNS 通过 Biuuu 获取解析。"
+        ),
     ),
     Preset(
         "steam",
@@ -311,6 +405,10 @@ __all__ = [
     "PRESETS",
     "PRESET_ALIASES",
     "WINDOWS_UPDATE_DOMAINS",
+    "GZU_LIBRARY_JOURNAL_DOMAINS",
+    "GZU_LIBRARY_NAV_HOSTS",
+    "GZU_LIBRARY_NAV_SNAPSHOT_DATE",
+    "GZU_LIBRARY_NAV_SOURCE_URL",
     "DetectedPreset",
     "Preset",
     "ResolvedPreset",
